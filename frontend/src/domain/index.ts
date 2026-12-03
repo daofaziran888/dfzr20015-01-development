@@ -12,6 +12,7 @@ import * as draft from './draft'
 import * as sync_queue from './sync_queue'
 import * as equipment from './equipment'
 import * as task_assign from './task_assign'
+import * as recheck from './recheck'
 import * as marker from './marker'
 import * as photo_album from './photo_album'
 import * as report from './report'
@@ -32,6 +33,7 @@ const DOMAINS = {
   sync_queue,
   equipment,
   task_assign,
+  recheck,
   marker,
   photo_album,
   report,

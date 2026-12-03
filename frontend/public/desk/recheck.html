@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#166554">
+<title>病情复查工作台 · 田间巡检记录助手</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./desk.css">
+<link rel="stylesheet" href="./recheck.css">
+</head>
+<body>
+<main class="rc-phone" data-testid="recheck-workbench">
+  <header class="rc-topbar">
+    <nav class="rc-toplinks">
+      <a href="./index.html">‹ 现场记录</a>
+      <a href="/recheck">完整版工作台 ›</a>
+    </nav>
+    <h1>病情复查工作台</h1>
+    <p>从已登记病虫害记录找出待复看样点，按地块列出、按等级和接单人排列；接单后核对原报与补报归属。</p>
+    <div class="rc-user-row">
+      <label>当前手机用户
+        <select id="current-user" data-testid="current-user">
+          <option>林岚</option>
+          <option>张三</option>
+          <option>李四</option>
+          <option>王五</option>
+          <option>赵六</option>
+          <option>周敏</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <output id="status" aria-live="polite"></output>
+
+  <nav class="rc-tabs" id="tabs" aria-label="病情复查视图"></nav>
+  <div id="view"></div>
+  <div id="detail-root"></div>
+  <div id="modal-root"></div>
+
+  <footer class="rc-phone-foot">
+    数据保存在本机浏览器（field-patrol:entries），与 Vue 工作台同源共享；刷新或重开仍在。
+  </footer>
+</main>
+<script type="module" src="./recheck.js"></script>
+</body>
+</html>

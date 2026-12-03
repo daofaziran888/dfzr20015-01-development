@@ -1,7 +1,12 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>田间巡检记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
+</head><body><main><header><a href="./recheck.html" class="recheck-entry-link" data-testid="desk-recheck-entry">病情复查工作台</a><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
+<a class="recheck-entry-card" href="./recheck.html" data-testid="desk-recheck-card">
+  <h2>病情复查视图</h2>
+  <p>从已登记病虫害记录找出待复看样点，按地块列出、按等级和接单人排列；接单后核对中度原报与重度补报的来源及交接任务，重复派单自动幂等。</p>
+  <span class="recheck-entry-cta">进入病情复查工作台 →</span>
+</a>
 <output id="status" aria-live="polite"></output><section>
   <h2>现场观察</h2>
   <form id="form">

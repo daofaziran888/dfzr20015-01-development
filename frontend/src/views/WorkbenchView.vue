@@ -60,6 +60,14 @@
             >
               {{ action }}
             </button>
+            <RouterLink
+              v-if="meta.key === 'task_assign' && linkedRecheckOrder(row)"
+              class="link recheck-link"
+              :data-testid="`task-open-recheck-${row.id}`"
+              :to="{ path: '/recheck', query: { order: String(linkedRecheckOrder(row)!.id) } }"
+            >
+              打开病情复查单
+            </RouterLink>
           </td>
         </tr>
         <tr v-if="!rows.length">
@@ -103,7 +111,9 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/local-service'
+import { orderForTaskRow } from '@/api/recheck-service'
 import type { EntryRow } from '@/data/types'
+import type { RecheckOrder } from '@/domain/recheck'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -115,6 +125,11 @@ const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
+
+// 任务派发模块：若该任务已生成病情复查单，行内提供「打开病情复查单」入口。
+function linkedRecheckOrder(row: EntryRow): RecheckOrder | undefined {
+  return meta.key === 'task_assign' ? orderForTaskRow(row) : undefined
+}
 const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },

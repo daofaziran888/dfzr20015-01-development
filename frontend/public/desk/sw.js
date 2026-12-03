@@ -1,9 +1,13 @@
 const prefix = `field-notebook:${self.registration.scope}:`;
-const cacheName = prefix + "7b955c09818d53d5";
+const cacheName = prefix + "recheck-20261203";
 const assets = [
   "./index.html",
+  "./recheck.html",
   "./desk.css",
+  "./recheck.css",
   "./main.js",
+  "./recheck.js",
+  "./recheck-core.js",
   "./client.js",
   "./manifest.webmanifest",
   "./icon-192.png",
